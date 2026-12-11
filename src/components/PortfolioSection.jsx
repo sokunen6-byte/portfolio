@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Award, Code2, Cpu, Trophy } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Code2, Cpu, Trophy } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATES, PROJECTS, TECH_STACK } from '../data/portfolioData';
 import ScrambleHeading from './ScrambleHeading';
 
@@ -142,34 +142,51 @@ export default function PortfolioSection({ onUiInteraction }) {
           aria-labelledby="tab-projects"
           tabIndex={0}
         >
-          <div className="tabpanel-inner card-grid">
-            {PROJECTS.map((project) => (
-              <article key={project.slug} className="card project-card" data-portfolio-item>
-                <div className="project-thumb-wrap">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    className="project-thumb"
-                    loading="lazy"
-                    width="600"
-                    height="360"
-                  />
-                </div>
-                <div className="card-body">
-                  <h3>{project.title}</h3>
-                  <p>{project.shortDescription}</p>
-                  <Link
-                    to={`/project/${project.slug}`}
-                    viewTransition
-                    className="btn btn-secondary btn-sm"
-                    onClick={onUiInteraction}
-                  >
-                    <span>Details</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+          <div className="tabpanel-inner card-grid projects-grid">
+            {PROJECTS.map((project) => {
+              const githubAction = project.actions.find((a) => a.href.includes('github.com'));
+              return (
+                <article key={project.slug} className="card project-card" data-portfolio-item>
+                  <div className="project-thumb-wrap">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      className="project-thumb"
+                      loading="lazy"
+                      width="600"
+                      height="360"
+                    />
+                  </div>
+                  <div className="card-body">
+                    <h3>{project.title}</h3>
+                    <p>{project.shortDescription}</p>
+                    <div className="card-actions">
+                      <Link
+                        to={`/project/${project.slug}`}
+                        viewTransition
+                        className="btn btn-secondary btn-sm"
+                        onClick={onUiInteraction}
+                      >
+                        <span>Details</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                      {githubAction && (
+                        <a
+                          href={githubAction.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-secondary btn-sm"
+                          onClick={onUiInteraction}
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 
