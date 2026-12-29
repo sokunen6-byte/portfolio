@@ -12,6 +12,7 @@ import {
 } from '@react-three/rapier';
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import { PROFILE } from '../data/portfolioData';
+import { assetUrl } from '../lib/assets';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -147,7 +148,7 @@ function createFrontBadgeTexture() {
     paintBase(img);
     texture.needsUpdate = true;
   };
-  img.src = '/images/ID2.png';
+  img.src = assetUrl('/images/ID2.png');
 
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     document.fonts.ready.then(() => {
@@ -531,7 +532,7 @@ function CssFallbackLanyard() {
       <div className="fb-card" ref={cardRef}>
         <div className="fb-clip" aria-hidden="true" />
         <div className="fb-role">{PROFILE.roleBadge}</div>
-        <img src="/images/ID2.png" alt="Sokun En ID portrait" width="400" height="480" />
+        <img src={assetUrl('/images/ID2.png')} alt="Sokun En ID portrait" width="400" height="480" />
         <div className="fb-meta">
           <span className="fb-major">{PROFILE.department}</span>
           <strong className="fb-name">{PROFILE.name.toUpperCase()}</strong>
@@ -564,7 +565,7 @@ export default function Lanyard() {
   return (
     <div className="lanyard-stage" id="lanyardStage">
       <img
-        src="/images/ID2.png"
+        src={assetUrl('/images/ID2.png')}
         alt=""
         aria-hidden="true"
         fetchPriority="high"

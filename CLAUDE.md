@@ -1,0 +1,6 @@
+- Edit profile, projects, certs, stack, and links in `src/data/portfolioData.js`.
+- Style with custom CSS; do not use Tailwind.
+- Run all of `supabase/schema.sql` in Supabase SQL Editor.
+- Keep the SPA rewrite for `/project/:slug` in `vercel.json`.
+- Do not edit `package-lock.json` by hand.
+- Build with `npm run build`.

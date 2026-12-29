@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Code2, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { assetUrl } from '../lib/assets';
 import ScrambleHeading from './ScrambleHeading';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -162,7 +163,7 @@ export default function AboutSection({ onUiInteraction }) {
               <span className="about-portrait-orbit about-portrait-orbit-two" aria-hidden="true" />
               <div className="about-portrait" ref={portraitRef}>
                 <img
-                  src="/images/about-portrait.png"
+                  src={assetUrl('/images/about-portrait.png')}
                   alt="Sokun En portrait"
                   className="about-person-image"
                   loading="lazy"
@@ -171,7 +172,7 @@ export default function AboutSection({ onUiInteraction }) {
                   draggable={false}
                 />
                 <img
-                  src="/images/spiderman-mask.png"
+                  src={assetUrl('/images/spiderman-mask.png')}
                   alt=""
                   aria-hidden="true"
                   className="about-spider-image"

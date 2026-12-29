@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { assetUrl } from '../lib/assets';
 
 let cachedDisplayTransitionSupport;
 function canTransitionDisplay() {
@@ -112,7 +113,7 @@ const TelegramQrDialog = forwardRef(function TelegramQrDialog(_, ref) {
       <p className="qr-sub">Scan with your phone camera or the Telegram app to connect.</p>
       <div className="qr-box">
         <img
-          src="/images/telegram-qr.svg"
+          src={assetUrl('/images/telegram-qr.svg')}
           alt={`Telegram QR code for ${PROFILE.telegramHandle}`}
           fetchPriority="low"
           width="220"

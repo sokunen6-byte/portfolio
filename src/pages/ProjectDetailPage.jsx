@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
+import { assetUrl } from '../lib/assets';
 
 export default function ProjectDetailPage({ onUiInteraction }) {
   const { slug } = useParams();
@@ -118,7 +119,7 @@ export default function ProjectDetailPage({ onUiInteraction }) {
           </div>
 
           <div className="detail-media" data-detail-anim>
-            <img src={project.image} alt={project.imageAlt} width="800" height="480" />
+            <img src={assetUrl(project.image)} alt={project.imageAlt} width="800" height="480" />
           </div>
         </div>
       </div>

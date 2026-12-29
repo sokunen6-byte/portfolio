@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Award, Code2, Cpu, Trophy } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATES, PROJECTS, TECH_STACK } from '../data/portfolioData';
+import { assetUrl } from '../lib/assets';
 import ScrambleHeading from './ScrambleHeading';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -149,7 +150,7 @@ export default function PortfolioSection({ onUiInteraction }) {
                 <article key={project.slug} className="card project-card" data-portfolio-item>
                   <div className="project-thumb-wrap">
                     <img
-                      src={project.image}
+                      src={assetUrl(project.image)}
                       alt={project.imageAlt}
                       className="project-thumb"
                       loading="lazy"
